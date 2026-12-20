@@ -182,3 +182,25 @@ img{max-width:100%;display:block}
 .modal input[type=file]{padding:.55rem}
 .pending-note{color:var(--lime)}
 @media(max-width:480px){.pay-body{flex-direction:column;align-items:flex-start}}
+
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.cat{position:relative;text-align:left;font:inherit;color:var(--txt);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1.4rem 1.3rem 1.2rem;cursor:pointer;display:flex;flex-direction:column;gap:.35rem;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cat::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;filter:blur(50px);opacity:.35}
+.cat-sun::after{background:#ffcf3f}.cat-pink::after{background:var(--pink)}.cat-cyan::after{background:var(--cyan)}.cat-lime::after{background:var(--lime)}
+.cat:hover{transform:translateY(-5px)}
+.cat.on{border-color:var(--lime);box-shadow:0 0 40px -12px var(--lime)}
+.cat-emoji{font-size:2.2rem}
+.cat h3{font-family:"Permanent Marker",cursive;font-weight:400;font-size:1.45rem;line-height:1.15}
+.cat-sun h3{color:#ffcf3f}.cat-pink h3{color:var(--pink)}.cat-cyan h3{color:var(--cyan)}.cat-lime h3{color:var(--lime)}
+.cat-price{position:absolute;top:1.2rem;right:1.1rem;font-family:"Bebas Neue",sans-serif;font-size:1.15rem;letter-spacing:.04em;background:rgba(255,255,255,.08);padding:.1rem .7rem;border-radius:999px}
+.cat-time{color:var(--mut);font-size:.85rem}
+.cat-note{color:#cfc5e0;font-size:.9rem;flex:1}
+.cat-cta{margin-top:.6rem;font-weight:700;font-size:.9rem;color:var(--lime)}
+.cat-panel{margin-top:1.6rem;border:1px dashed var(--line);border-radius:24px;padding:1.6rem;background:rgba(22,15,34,.6);animation:pop .3s ease both;scroll-margin-top:80px}
+.cat-panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.cat-panel-head h3{font-family:"Permanent Marker",cursive;font-weight:400;font-size:1.7rem}
+.cat-panel-head .cat-price{position:static}
+.tagline{font-size:.82rem;font-weight:700;color:var(--lime);background:rgba(215,255,31,.1);padding:.35rem .7rem;border-radius:999px}
+@media(max-width:1000px){.cat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}.cat{padding:1.2rem}}

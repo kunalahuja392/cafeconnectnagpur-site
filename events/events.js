@@ -36,30 +36,65 @@
 
   function countFor(slug) { return regs.filter(r => r.event_slug === slug).length; }
 
+  const CATS = [
+    { id: "morning", title: "Morning Run", emoji: "🏃", price: "Free", time: "6:30 AM – 12:00 PM", note: "Run, sip and play to start the day.", slugs: ["coffee-run", "coffee-rave", "party-games"], tone: "sun" },
+    { id: "competitions", title: "Competitions", emoji: "🏆", price: "From ₹79", time: "3:00 – 6:00 PM", note: "UNO, Chess and Jenga tournaments with prizes.", slugs: ["uno", "chess", "jenga"], tone: "pink" },
+    { id: "pet-show", title: "Pet Show", emoji: "🐾", price: "₹149", time: "6:00 PM onwards", note: "Entry includes 1 complimentary event pass.", slugs: ["pet-show"], tone: "cyan" },
+    { id: "evening", title: "Evening Fest & Neon DJ Night", emoji: "🪩", price: "From ₹79", time: "6:00 PM onwards", note: "Passes, DJ night, activities and the flea market.", slugs: ["festival-pass", "neon-dj-night", "evening-challenges", "flea-market"], tone: "lime" }
+  ];
+  const MODE = { "neon-dj-night": "included", "evening-challenges": "during", "flea-market": "vendor" };
+  let activeCat = (location.hash || "").replace("#", "");
+  if (!CATS.some(c => c.id === activeCat)) activeCat = null;
+
+  function countLabel(n) { return n >= 5 ? n + " enrolled" : "Spots open"; }
+
   function renderLineup() {
     const wrap = $("segments"); wrap.replaceChildren();
-    Object.keys(SEG).forEach(seg => {
-      const list = events.filter(e => e.segment === seg);
-      if (!list.length) return;
-      const s = el("div", "segment seg-" + seg);
-      const head = el("div", "seg-head");
-      head.append(el("span", "emoji", SEG[seg].emoji), el("h3", null, seg), el("p", null, SEG[seg].note));
-      const grid = el("div", "ev-grid");
-      list.forEach(e => {
-        const c = el("article", "ev");
-        const top = el("div", "top");
-        top.append(el("span", "ic", ICON[e.slug] || "⭐"), el("span", "price" + (/free/i.test(e.price_label) ? " free" : ""), e.price_label));
-        c.append(top, el("h4", null, e.name), el("p", "time", "🕒 " + e.time_label), el("p", "blurb", e.blurb || ""));
-        if (e.prize) c.append(el("p", "prize", "🎁 " + e.prize));
-        const f = el("div", "foot");
-        const cnt = el("span", "count"); const b = el("b", null, String(countFor(e.slug))); cnt.append(b, document.createTextNode(" enrolled"));
-        const btn = el("button", "reg-btn", e.open ? "Register" : "Closed");
+    const tiles = el("div", "cat-grid");
+    CATS.forEach(c => {
+      const t = el("button", "cat cat-" + c.tone + (activeCat === c.id ? " on" : ""));
+      t.type = "button"; t.setAttribute("aria-expanded", activeCat === c.id);
+      const n = c.slugs.length;
+      t.append(el("span", "cat-emoji", c.emoji), el("span", "cat-price", c.price), el("h3", null, c.title),
+        el("p", "cat-time", "🕒 " + c.time), el("p", "cat-note", c.note), el("span", "cat-cta", activeCat === c.id ? "Showing " + n + (n > 1 ? " events" : " event") + " ↓" : "View " + (n > 1 ? n + " events" : "details") + " →"));
+      t.addEventListener("click", () => {
+        activeCat = activeCat === c.id ? null : c.id;
+        history.replaceState(null, "", activeCat ? "#" + activeCat : location.pathname);
+        renderLineup();
+        if (activeCat) setTimeout(() => $("catPanel") && $("catPanel").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      });
+      tiles.append(t);
+    });
+    wrap.append(tiles);
+    const cat = CATS.find(c => c.id === activeCat);
+    if (!cat) return;
+    const panel = el("div", "cat-panel cat-" + cat.tone); panel.id = "catPanel";
+    const head = el("div", "cat-panel-head");
+    head.append(el("h3", null, cat.emoji + " " + cat.title), el("span", "cat-price", cat.price + " · " + cat.time));
+    const grid = el("div", "ev-grid");
+    cat.slugs.map(sl => events.find(e => e.slug === sl)).filter(Boolean).forEach(e => {
+      const mode = MODE[e.slug] || "enroll";
+      const c = el("article", "ev");
+      const top = el("div", "top");
+      top.append(el("span", "ic", ICON[e.slug] || "⭐"), el("span", "price" + (/free/i.test(e.price_label) ? " free" : ""), e.price_label));
+      c.append(top, el("h4", null, e.name), el("p", "time", "🕒 " + e.time_label), el("p", "blurb", e.blurb || ""));
+      if (e.prize) c.append(el("p", "prize", "🎁 " + e.prize));
+      const f = el("div", "foot");
+      if (mode === "included") {
+        f.append(el("span", "count", "No separate entry"), el("span", "tagline", "🎟️ Included with pass"));
+      } else if (mode === "during") {
+        f.append(el("span", "count", "Just walk up"), el("span", "tagline", "✨ Available during the event"));
+      } else {
+        f.append(el("span", "count", countLabel(countFor(e.slug))));
+        const btn = el("button", "reg-btn", !e.open ? "Closed" : mode === "vendor" ? "Book now" : "Enroll");
         btn.disabled = !e.open;
         btn.addEventListener("click", () => openReg(e));
-        f.append(cnt, btn); c.append(f); grid.append(c);
-      });
-      s.append(head, grid); wrap.append(s);
+        f.append(btn);
+      }
+      c.append(f); grid.append(c);
     });
+    panel.append(head, grid);
+    wrap.append(panel);
   }
 
   function renderBoard() {
@@ -84,10 +119,11 @@
 
   function renderEnroll() {
     $("totalCount").textContent = regs.length;
+    $("liveLine").hidden = regs.length < 10;
     const stats = $("enrollStats"); stats.replaceChildren();
     const sel = $("enrollFilter");
     if (sel.options.length === 1) events.forEach(e => sel.append(new Option(e.name, e.slug)));
-    events.forEach(e => {
+    events.filter(e => !MODE[e.slug] || MODE[e.slug] === "vendor").forEach(e => {
       const b = el("button", "stat" + (filter === e.slug ? " on" : ""));
       b.append(el("b", null, String(countFor(e.slug))), el("small", null, (ICON[e.slug] || "") + " " + e.name));
       b.addEventListener("click", () => { filter = filter === e.slug ? "all" : e.slug; sel.value = filter; renderEnroll(); });

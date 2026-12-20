@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="events.css?v=2">
+<link rel="stylesheet" href="events.css?v=3">
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -44,7 +44,7 @@
       <a href="#lineup" class="btn lime">Register for events</a>
       <a href="#passes" class="btn ghost">Get a festival pass</a>
     </div>
-    <p class="live"><span class="dot"></span><b id="totalCount">0</b> people enrolled so far</p>
+    <p class="live" id="liveLine" hidden><span class="dot"></span><b id="totalCount">0</b> people enrolled so far</p>
   </div>
   <figure class="hero-poster">
     <img src="../images/sundaze-poster.jpg" alt="SUNDAZE '26 poster: The Pre-NYE Festival, 27 December at Dripin Cafe, Nagpur">
@@ -58,7 +58,7 @@
 
 <section class="section" id="lineup">
   <h2 class="marker">The line-up</h2>
-  <p class="sub">Registration is open for every event. Pick one, or pick them all.</p>
+  <p class="sub">Pick a category to see its events and enroll.</p>
   <div class="segments" id="segments"></div>
 </section>
 
@@ -152,6 +152,6 @@
 
 <script src="../config.js?v=2"></script>
 <script src="qrcode.js"></script>
-<script src="events.js?v=2"></script>
+<script src="events.js?v=3"></script>
 </body>
 </html>
