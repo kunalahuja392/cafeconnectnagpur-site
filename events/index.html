@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUNDAZE '26 · The Pre-NYE Festival · 27 Dec, Nagpur</title>
+<meta name="description" content="SUNDAZE '26, the Pre-NYE festival at Dripin Cafe, Nagpur on 27 December. Coffee run, coffee rave, chess, Jenga and UNO tournaments, pet show, flea market and Neon DJ night. Register now.">
+<meta property="og:title" content="SUNDAZE '26 · The Pre-NYE Festival">
+<meta property="og:description" content="Run · Sip · Play · Shop · Rave. 27 December at Dripin Cafe, Nagpur. Register for every event.">
+<meta property="og:image" content="../images/sundaze-poster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="events.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a href="../" class="back">← Cafe Connect Nagpur</a>
+  <nav>
+    <a href="#lineup">Line-up</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#enrollments">Enrollments</a>
+    <a href="#lineup" class="pill">Register</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="crown">👑</span>
+    <h1>SUNDAZE<span>'26</span></h1>
+    <p class="tape pink">The Pre-NYE Festival</p>
+    <p class="date"><b>27 December 2026</b> · Dripin Cafe, Abhyankar Nagar, Nagpur</p>
+    <p class="tape lime words">Run • Sip • Play • Shop • Rave</p>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div><b id="cd-d">--</b><small>days</small></div>
+      <div><b id="cd-h">--</b><small>hours</small></div>
+      <div><b id="cd-m">--</b><small>mins</small></div>
+      <div><b id="cd-s">--</b><small>secs</small></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#lineup" class="btn lime">Register for events</a>
+      <a href="#passes" class="btn ghost">Get a festival pass</a>
+    </div>
+    <p class="live"><span class="dot"></span><b id="totalCount">0</b> people enrolled so far</p>
+  </div>
+  <figure class="hero-poster">
+    <img src="../images/sundaze-poster.jpg" alt="SUNDAZE '26 poster: The Pre-NYE Festival, 27 December at Dripin Cafe, Nagpur">
+  </figure>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>☕ Coffee Run</span><span>🎧 Coffee Rave</span><span>♟️ Chess</span><span>🧱 Jenga</span><span>🃏 UNO</span><span>🐾 Pet Show</span><span>🛍️ Flea Market</span><span>📸 Polaroids &amp; Glow</span><span>🪩 Neon DJ Night</span>
+  <span>☕ Coffee Run</span><span>🎧 Coffee Rave</span><span>♟️ Chess</span><span>🧱 Jenga</span><span>🃏 UNO</span><span>🐾 Pet Show</span><span>🛍️ Flea Market</span><span>📸 Polaroids &amp; Glow</span><span>🪩 Neon DJ Night</span>
+</div></div>
+
+<section class="section" id="lineup">
+  <h2 class="marker">The line-up</h2>
+  <p class="sub">Registration is open for every event. Pick one, or pick them all.</p>
+  <div class="segments" id="segments"></div>
+</section>
+
+<section class="section passes" id="passes">
+  <h2 class="marker">Evening festival passes</h2>
+  <p class="sub">Your entry to the flea market, evening challenges, polaroids &amp; glow shop, surprise experiences and the Neon DJ Night.</p>
+  <div class="pass-grid">
+    <button class="pass" data-pass="Solo"><span>Solo</span><b>₹79</b><small>1 person</small></button>
+    <button class="pass hot" data-pass="Duo"><span>Duo</span><b>₹149</b><small>2 people</small></button>
+    <button class="pass" data-pass="5-Stack"><span>5-Stack</span><b>₹299</b><small>squad of 5</small></button>
+  </div>
+  <p class="note">Register here to reserve your spot. Payment is collected at the venue.</p>
+</section>
+
+<section class="section" id="leaderboard">
+  <h2 class="marker">Leaderboard</h2>
+  <p class="sub">Live standings from the tournaments and challenges. Updated on the day.</p>
+  <div class="tabs" id="lbTabs"></div>
+  <ol class="board" id="board"></ol>
+  <div class="board-empty" id="boardEmpty">
+    <span>🏆</span>
+    <p>Scores go live on <b>27 December</b> when the games begin.<br>Register now to get your name up here.</p>
+  </div>
+</section>
+
+<section class="section" id="enrollments">
+  <h2 class="marker">Who's coming</h2>
+  <p class="sub">Everyone enrolled so far. Only first names and initials are shown.</p>
+  <div class="enroll-stats" id="enrollStats"></div>
+  <div class="enroll-tools">
+    <select id="enrollFilter" aria-label="Filter by event"><option value="all">All events</option></select>
+  </div>
+  <ul class="enroll-list" id="enrollList"></ul>
+  <p class="enroll-empty" id="enrollEmpty">No one yet. Be the first to register! 🎉</p>
+</section>
+
+<section class="section venue">
+  <div class="venue-card">
+    <h2 class="marker">See you there</h2>
+    <p><b>Dripin Cafe</b>, Abhyankar Nagar, Nagpur</p>
+    <p>Saturday, 27 December 2026 · from 6:30 AM till late</p>
+    <div class="contacts">
+      <a href="https://wa.me/917030255335" target="_blank" rel="noopener" class="btn lime">WhatsApp 70302 55335</a>
+      <a href="https://wa.me/919890260534" target="_blank" rel="noopener" class="btn ghost">WhatsApp 98902 60534</a>
+    </div>
+  </div>
+  <a class="schedule" href="../images/sundaze-timings.jpg" target="_blank" rel="noopener">
+    <img src="../images/sundaze-timings.jpg" alt="SUNDAZE '26 illustrated schedule with timings and prices" loading="lazy">
+    <span>View the full schedule ↗</span>
+  </a>
+</section>
+
+<footer class="foot">
+  <p>SUNDAZE '26 is presented with <a href="../">Cafe Connect Nagpur</a>, the union of Nagpur's cafes &amp; restaurants.</p>
+</footer>
+
+<dialog id="reg" class="modal">
+  <form id="regForm" method="dialog" novalidate>
+    <button type="button" class="x" id="closeReg" aria-label="Close">✕</button>
+    <p class="tape pink small" id="regSegment">Event</p>
+    <h3 id="regTitle">Register</h3>
+    <p class="reg-meta" id="regMeta"></p>
+    <input type="hidden" name="event_slug">
+    <label>Full name<input name="full_name" required maxlength="80" autocomplete="name"></label>
+    <label>Phone (WhatsApp)<input name="phone" required type="tel" maxlength="20" placeholder="+91" autocomplete="tel"></label>
+    <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+    <label class="f-pass">Pass
+      <select name="pass_type"><option>Solo</option><option>Duo</option><option>5-Stack</option></select>
+    </label>
+    <label class="f-team">Team / squad / brand name<input name="team_name" maxlength="60"></label>
+    <label class="f-pet">Pet's name &amp; breed<input name="pet_name" maxlength="60" placeholder="e.g. Bruno, Golden Retriever"></label>
+    <p class="fine">Your phone and email stay private. Only your first name and initial appear on the enrollments list. Paid entries are collected at the venue.</p>
+    <button type="submit" class="btn lime block" id="regSubmit">Confirm registration</button>
+    <p class="msg" id="regMsg" role="status"></p>
+  </form>
+</dialog>
+
+<script src="../config.js"></script>
+<script src="events.js"></script>
+</body>
+</html>
