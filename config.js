@@ -4,7 +4,7 @@ window.CC_CONFIG = {
   supabaseAnonKey: "sb_publishable_AIpjKz2fa595X9fqNrY3fQ_oaQNe23c",
   // Payments for paid events. Set upiId to show a QR with the exact amount,
   // or set paymentQrImage to the URL of a fixed QR image.
-  upiId: "",
-  payeeName: "SUNDAZE 26",
+  upiId: "9766493726@axl",
+  payeeName: "Kartavya Rajesh Lohawe",
   paymentQrImage: ""
 };
