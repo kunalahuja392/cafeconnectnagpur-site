@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SUNDAZE '26 · Admin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../events.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="nav">
+  <a href="../" class="back">← SUNDAZE '26</a>
+  <nav><span class="who" id="who"></span><button class="tab" id="logout" hidden>Log out</button></nav>
+</header>
+
+<main class="admin">
+  <section id="loginView" class="card login" hidden>
+    <h1 class="marker">Admin</h1>
+    <p class="sub">Sign in to review registrations and payments.</p>
+    <form id="loginForm">
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+      <button class="btn lime block" type="submit">Sign in</button>
+      <button class="link" type="button" id="signupBtn">First time? Create your admin login</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="denyView" class="card login" hidden>
+    <h1 class="marker">No access</h1>
+    <p class="sub">You're signed in, but this email isn't on the admin list yet. Ask the organiser to add it.</p>
+  </section>
+
+  <section id="appView" hidden>
+    <div class="admin-head">
+      <h1 class="marker">Registrations</h1>
+      <div class="head-actions">
+        <button class="tab" id="refresh">↻ Refresh</button>
+        <button class="tab" id="csv">⬇ Export CSV</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="filters-row">
+      <select id="fEvent"><option value="all">All events</option></select>
+      <div class="seg" id="fStatus">
+        <button data-s="pending" class="on">Pending</button>
+        <button data-s="approved">Approved</button>
+        <button data-s="rejected">Rejected</button>
+        <button data-s="all">All</button>
+      </div>
+      <input id="fSearch" type="search" placeholder="Search name, phone, UTR…">
+    </div>
+
+    <div class="table-wrap">
+      <table class="reg-table">
+        <thead><tr><th>When</th><th>Name</th><th>Contact</th><th>Event</th><th>Details</th><th>Amount</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty-row" id="noRows" hidden>Nothing here.</p>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 class="marker">Leaderboard</h2>
+        <form id="lbForm" class="lb-form">
+          <select name="event_slug" id="lbEvent"></select>
+          <input name="player" required maxlength="60" placeholder="Player / team">
+          <input name="points" type="number" required placeholder="Points" step="1">
+          <input name="note" maxlength="60" placeholder="Note (optional)">
+          <button class="btn lime" type="submit">Add</button>
+        </form>
+        <ol class="lb-list" id="lbList"></ol>
+      </section>
+      <section class="card">
+        <h2 class="marker">Events</h2>
+        <p class="sub small">Close an event to stop new registrations.</p>
+        <ul class="ev-toggles" id="evToggles"></ul>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog id="shot" class="modal shot">
+  <button class="x" id="closeShot" aria-label="Close">✕</button>
+  <img id="shotImg" alt="Payment screenshot">
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="../../config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -70,7 +70,7 @@
     <button class="pass hot" data-pass="Duo"><span>Duo</span><b>₹149</b><small>2 people</small></button>
     <button class="pass" data-pass="5-Stack"><span>5-Stack</span><b>₹299</b><small>squad of 5</small></button>
   </div>
-  <p class="note">Register here to reserve your spot. Payment is collected at the venue.</p>
+  <p class="note">Pay by UPI QR, upload your payment screenshot and you're in once the team verifies it.</p>
 </section>
 
 <section class="section" id="leaderboard">
@@ -86,7 +86,7 @@
 
 <section class="section" id="enrollments">
   <h2 class="marker">Who's coming</h2>
-  <p class="sub">Everyone enrolled so far. Only first names and initials are shown.</p>
+  <p class="sub">Everyone confirmed so far. Paid entries appear once their payment is verified. Only first names and initials are shown.</p>
   <div class="enroll-stats" id="enrollStats"></div>
   <div class="enroll-tools">
     <select id="enrollFilter" aria-label="Filter by event"><option value="all">All events</option></select>
@@ -130,13 +130,28 @@
     </label>
     <label class="f-team">Team / squad / brand name<input name="team_name" maxlength="60"></label>
     <label class="f-pet">Pet's name &amp; breed<input name="pet_name" maxlength="60" placeholder="e.g. Bruno, Golden Retriever"></label>
-    <p class="fine">Your phone and email stay private. Only your first name and initial appear on the enrollments list. Paid entries are collected at the venue.</p>
+    <div class="pay" id="payBox">
+      <div class="pay-head"><span>Step 1 · Pay</span><b id="payAmount">₹0</b></div>
+      <div class="pay-body">
+        <div class="qr" id="payQr"></div>
+        <div class="pay-info">
+          <p>Scan with any UPI app (GPay, PhonePe, Paytm) and pay the exact amount.</p>
+          <p class="upi" id="payUpi"></p>
+          <a class="btn ghost small-btn" id="payLink" href="#">Open UPI app</a>
+        </div>
+      </div>
+      <p class="pay-head"><span>Step 2 · Upload proof</span></p>
+      <label>Payment screenshot<input type="file" name="screenshot" accept="image/png,image/jpeg,image/webp"></label>
+      <label>UPI transaction ID (optional)<input name="upi_ref" maxlength="60" placeholder="12-digit UTR"></label>
+    </div>
+    <p class="fine" id="regFine">Your phone and email stay private. Only your first name and initial appear on the enrollments list.</p>
     <button type="submit" class="btn lime block" id="regSubmit">Confirm registration</button>
     <p class="msg" id="regMsg" role="status"></p>
   </form>
 </dialog>
 
 <script src="../config.js"></script>
+<script src="qrcode.js"></script>
 <script src="events.js"></script>
 </body>
 </html>

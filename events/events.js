@@ -113,7 +113,7 @@
     try {
       [events, regs, board] = await Promise.all([
         get("events?select=*&order=sort"),
-        get("registrations?select=id,event_slug,display_name,team_name,pass_type,pet_name,created_at&order=created_at.desc&limit=2000"),
+        get("registrations?select=id,event_slug,display_name,team_name,pass_type,pet_name,created_at&status=eq.approved&order=created_at.desc&limit=2000"),
         get("leaderboard?select=*")
       ]);
     } catch (e) { console.warn("load failed", e); }
@@ -131,8 +131,40 @@
     $("regMeta").textContent = e.time_label + " · " + e.price_label;
     form.className = e.kind === "pass" ? "show-pass" : e.kind === "pet" ? "show-pet" : e.kind === "team" ? "show-team" : "";
     if (pass) form.pass_type.value = pass;
+    current = e;
+    updatePay();
     dlg.showModal();
   }
+  let current = null;
+  const PASS = { Solo: 79, Duo: 149, "5-Stack": 299 };
+  function amountFor(e) { return e.slug === "festival-pass" ? (PASS[form.pass_type.value] || 79) : (e.amount || 0); }
+  function updatePay() {
+    if (!current) return;
+    const amt = amountFor(current);
+    const box = $("payBox");
+    box.classList.toggle("show", amt > 0);
+    form.screenshot.required = amt > 0;
+    if (amt <= 0) return;
+    $("payAmount").textContent = "₹" + amt;
+    const note = "SUNDAZE " + current.name;
+    const qr = $("payQr"); qr.replaceChildren();
+    const link = $("payLink");
+    if (cfg.upiId) {
+      const uri = "upi://pay?pa=" + encodeURIComponent(cfg.upiId) + "&pn=" + encodeURIComponent(cfg.payeeName || "SUNDAZE") + "&am=" + amt + "&cu=INR&tn=" + encodeURIComponent(note);
+      if (window.qrcode) { const q = qrcode(0, "M"); q.addData(uri); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+      $("payUpi").textContent = "UPI: " + cfg.upiId;
+      link.href = uri; link.style.display = "";
+    } else if (cfg.paymentQrImage) {
+      const img = new Image(); img.src = cfg.paymentQrImage; img.alt = "Payment QR"; qr.append(img);
+      $("payUpi").textContent = "Pay ₹" + amt + " and keep the screenshot.";
+      link.style.display = "none";
+    } else {
+      qr.textContent = "Payment QR coming soon. WhatsApp 70302 55335 to pay.";
+      $("payUpi").textContent = "";
+      link.style.display = "none";
+    }
+  }
+  form.pass_type.addEventListener("change", updatePay);
   $("closeReg").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   document.querySelectorAll(".pass").forEach(p => p.addEventListener("click", () => {
@@ -144,21 +176,33 @@
     ev.preventDefault();
     msg.className = "msg";
     if (!form.checkValidity()) { msg.textContent = "Please add your name and a valid phone number."; msg.classList.add("err"); return; }
-    const d = Object.fromEntries(new FormData(form));
+    const fd = new FormData(form);
+    const file = fd.get("screenshot"); fd.delete("screenshot");
+    const d = Object.fromEntries(fd);
+    const amt = current ? amountFor(current) : 0;
+    if (amt > 0 && (!file || !file.size)) { msg.textContent = "Please upload your payment screenshot."; msg.classList.add("err"); return; }
+    if (file && file.size > 5 * 1024 * 1024) { msg.textContent = "Screenshot is too large (max 5 MB)."; msg.classList.add("err"); return; }
     if (!form.classList.contains("show-pass")) delete d.pass_type;
     if (!form.classList.contains("show-team")) delete d.team_name;
     if (!form.classList.contains("show-pet")) delete d.pet_name;
     Object.keys(d).forEach(k => { if (d[k] === "") delete d[k]; });
     const btn = $("regSubmit"); btn.disabled = true; btn.textContent = "Registering…";
     try {
+      if (amt > 0) {
+        const ext = ({ "image/png": "png", "image/webp": "webp" })[file.type] || "jpg";
+        const path = d.event_slug + "/" + crypto.randomUUID() + "." + ext;
+        const up = await fetch(cfg.supabaseUrl + "/storage/v1/object/payment-proofs/" + path, { method: "POST", headers: { ...H, "Content-Type": file.type || "image/jpeg" }, body: file });
+        if (!up.ok) throw new Error("upload failed");
+        d.screenshot_path = path;
+      } else { delete d.upi_ref; }
       const r = await fetch(API + "registrations", { method: "POST", headers: { ...H, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(d) });
       if (r.status === 409) { msg.textContent = "This phone number is already registered for this event. See you there!"; msg.classList.add("ok"); return; }
       if (!r.ok) throw new Error(await r.text());
-      msg.textContent = "You're in! 🎉 See you on 27 December.";
+      msg.textContent = amt > 0 ? "Submitted! 🎉 Your spot is confirmed once the team verifies your payment." : "You're in! 🎉 See you on 27 December.";
       msg.classList.add("ok");
       confetti();
       load();
-      setTimeout(() => dlg.close(), 2200);
+      setTimeout(() => dlg.close(), amt > 0 ? 4000 : 2200);
     } catch (e) {
       msg.textContent = "Something went wrong. Please try again, or WhatsApp us.";
       msg.classList.add("err");

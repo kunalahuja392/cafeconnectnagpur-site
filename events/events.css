@@ -167,3 +167,18 @@ img{max-width:100%;display:block}
 }
 @media(max-width:560px){.pass-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* payment */
+.pay{display:none;border:1px dashed var(--pink);border-radius:16px;padding:1rem;margin:.4rem 0 1rem;background:rgba(255,46,147,.06)}
+.pay.show{display:block}
+.pay-head{display:flex;justify-content:space-between;align-items:center;font-family:"Bebas Neue",sans-serif;letter-spacing:.06em;font-size:1.05rem;color:var(--lime);margin:.2rem 0 .7rem}
+.pay-head b{font-size:1.8rem;color:#fff}
+.pay-body{display:flex;gap:1rem;align-items:center;margin-bottom:1rem}
+.qr{background:#fff;border-radius:12px;padding:8px;width:150px;height:150px;flex:none;display:grid;place-items:center;color:#120a1c;font-size:.8rem;text-align:center}
+.qr img,.qr svg{width:100%;height:100%}
+.pay-info p{font-size:.85rem;color:var(--mut);margin-bottom:.4rem}
+.upi{color:var(--txt)!important;font-weight:600;word-break:break-all}
+.small-btn{padding:.45rem .9rem;font-size:.85rem}
+.modal input[type=file]{padding:.55rem}
+.pending-note{color:var(--lime)}
+@media(max-width:480px){.pay-body{flex-direction:column;align-items:flex-start}}
