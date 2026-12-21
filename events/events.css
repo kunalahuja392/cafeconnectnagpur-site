@@ -226,3 +226,17 @@ img{max-width:100%;display:block}
 .vol-actions .btn{justify-content:center;text-align:center}
 @media(max-width:760px){.vol-card{grid-template-columns:1fr;padding:1.4rem}}
 .live[hidden]{display:none!important}
+
+/* compact poster grid (v5) */
+.cat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:1000px}
+.cat{border-radius:16px}
+.cat-poster{aspect-ratio:4/5}
+.cat-body{padding:.7rem .8rem .85rem;gap:.2rem}
+.cat h3{font-size:1.05rem}
+.cat-time{font-size:.75rem}
+.cat-note{display:none}
+.cat-poster .cat-price{font-size:.9rem;top:.5rem;right:.5rem;padding:.05rem .55rem}
+.book-btn{margin-top:.5rem;padding:.55rem .8rem;font-size:.85rem}
+@media(max-width:1000px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.cat h3{font-size:.92rem}.cat-body{padding:.55rem .6rem .7rem}.book-btn{font-size:.8rem;padding:.5rem .6rem}}
+.cat-body .book-btn{margin-top:auto}.cat-body h3+.cat-time{margin-bottom:.45rem}
