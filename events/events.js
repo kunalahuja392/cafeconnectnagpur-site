@@ -35,12 +35,13 @@
   }
 
   function countFor(slug) { return regs.filter(r => r.event_slug === slug).length; }
+  const PUBLIC_HIDE = ["volunteer"];
 
   const CATS = [
-    { id: "morning", title: "Morning Run", emoji: "🏃", price: "Free", time: "6:30 AM – 12:00 PM", note: "Run, sip and play to start the day.", slugs: ["coffee-run", "coffee-rave", "party-games"], tone: "sun" },
-    { id: "competitions", title: "Competitions", emoji: "🏆", price: "From ₹79", time: "3:00 – 6:00 PM", note: "UNO, Chess and Jenga tournaments with prizes.", slugs: ["uno", "chess", "jenga"], tone: "pink" },
-    { id: "pet-show", title: "Pet Show", emoji: "🐾", price: "₹149", time: "6:00 PM onwards", note: "Entry includes 1 complimentary event pass.", slugs: ["pet-show"], tone: "cyan" },
-    { id: "evening", title: "Evening Fest & Neon DJ Night", emoji: "🪩", price: "From ₹79", time: "6:00 PM onwards", note: "Passes, DJ night, activities and the flea market.", slugs: ["festival-pass", "neon-dj-night", "evening-challenges", "flea-market"], tone: "lime" }
+    { id: "morning", title: "Morning Run", emoji: "🏃", price: "Free", time: "6:30 AM – 12:00 PM", note: "Run, sip and play to start the day.", slugs: ["coffee-run", "coffee-rave", "party-games"], tone: "sun", poster: "../images/poster-morning.jpg" },
+    { id: "competitions", title: "Competitions", emoji: "🏆", price: "From ₹79", time: "3:00 – 6:00 PM", note: "UNO, Chess and Jenga tournaments with prizes.", slugs: ["uno", "chess", "jenga"], tone: "pink", poster: "../images/poster-competitions.jpg" },
+    { id: "pet-show", title: "Pet Show", emoji: "🐾", price: "₹149", time: "6:00 PM onwards", note: "Entry includes 1 complimentary event pass.", slugs: ["pet-show"], tone: "cyan", poster: "../images/poster-competitions.jpg" },
+    { id: "evening", title: "Evening Fest & Neon DJ Night", emoji: "🪩", price: "From ₹79", time: "6:00 PM onwards", note: "Passes, DJ night, activities and the flea market.", slugs: ["festival-pass", "neon-dj-night", "evening-challenges", "flea-market"], tone: "lime", poster: "../images/poster-evening.jpg" }
   ];
   const MODE = { "neon-dj-night": "included", "evening-challenges": "during", "flea-market": "vendor" };
   let activeCat = (location.hash || "").replace("#", "");
@@ -52,17 +53,25 @@
     const wrap = $("segments"); wrap.replaceChildren();
     const tiles = el("div", "cat-grid");
     CATS.forEach(c => {
-      const t = el("button", "cat cat-" + c.tone + (activeCat === c.id ? " on" : ""));
-      t.type = "button"; t.setAttribute("aria-expanded", activeCat === c.id);
+      const t = el("article", "cat cat-" + c.tone + (activeCat === c.id ? " on" : ""));
       const n = c.slugs.length;
-      t.append(el("span", "cat-emoji", c.emoji), el("span", "cat-price", c.price), el("h3", null, c.title),
-        el("p", "cat-time", "🕒 " + c.time), el("p", "cat-note", c.note), el("span", "cat-cta", activeCat === c.id ? "Showing " + n + (n > 1 ? " events" : " event") + " ↓" : "View " + (n > 1 ? n + " events" : "details") + " →"));
-      t.addEventListener("click", () => {
+      const ph = el("div", "cat-poster");
+      const img = el("img"); img.src = c.poster; img.alt = c.title + " poster"; img.loading = "lazy";
+      ph.append(img, el("span", "cat-price", c.price));
+      const body = el("div", "cat-body");
+      body.append(el("h3", null, c.emoji + " " + c.title), el("p", "cat-time", "🕒 " + c.time), el("p", "cat-note", c.note));
+      const btn = el("button", "btn lime book-btn", n === 1 ? "Book now" : (activeCat === c.id ? "Hide events ↑" : "Book now →"));
+      btn.type = "button"; btn.setAttribute("aria-expanded", activeCat === c.id);
+      btn.addEventListener("click", () => {
+        if (n === 1) { const e = events.find(x => x.slug === c.slugs[0]); if (e) openReg(e); return; }
         activeCat = activeCat === c.id ? null : c.id;
         history.replaceState(null, "", activeCat ? "#" + activeCat : location.pathname);
         renderLineup();
         if (activeCat) setTimeout(() => $("catPanel") && $("catPanel").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
       });
+      img.addEventListener("click", () => window.open(c.poster, "_blank", "noopener"));
+      body.append(btn);
+      t.append(ph, body);
       tiles.append(t);
     });
     wrap.append(tiles);
@@ -118,19 +127,20 @@
   }
 
   function renderEnroll() {
-    $("totalCount").textContent = regs.length;
-    $("liveLine").hidden = regs.length < 10;
+    const pubCount = regs.filter(r => !PUBLIC_HIDE.includes(r.event_slug)).length;
+    $("totalCount").textContent = pubCount;
+    $("liveLine").hidden = pubCount < 10;
     const stats = $("enrollStats"); stats.replaceChildren();
     const sel = $("enrollFilter");
-    if (sel.options.length === 1) events.forEach(e => sel.append(new Option(e.name, e.slug)));
-    events.filter(e => !MODE[e.slug] || MODE[e.slug] === "vendor").forEach(e => {
+    if (sel.options.length === 1) events.filter(e => !PUBLIC_HIDE.includes(e.slug) && (!MODE[e.slug] || MODE[e.slug] === "vendor")).forEach(e => sel.append(new Option(e.name, e.slug)));
+    events.filter(e => (!MODE[e.slug] || MODE[e.slug] === "vendor") && !PUBLIC_HIDE.includes(e.slug)).forEach(e => {
       const b = el("button", "stat" + (filter === e.slug ? " on" : ""));
       b.append(el("b", null, String(countFor(e.slug))), el("small", null, (ICON[e.slug] || "") + " " + e.name));
       b.addEventListener("click", () => { filter = filter === e.slug ? "all" : e.slug; sel.value = filter; renderEnroll(); });
       stats.append(b);
     });
     const name = Object.fromEntries(events.map(e => [e.slug, e.name]));
-    const list = regs.filter(r => filter === "all" || r.event_slug === filter);
+    const list = regs.filter(r => !PUBLIC_HIDE.includes(r.event_slug) && (filter === "all" || r.event_slug === filter));
     const ul = $("enrollList"); ul.replaceChildren();
     list.slice(0, 300).forEach((r, i) => {
       const li = el("li");
@@ -165,14 +175,15 @@
     $("regTitle").textContent = e.name;
     $("regSegment").textContent = e.segment;
     $("regMeta").textContent = e.time_label + " · " + e.price_label;
-    form.className = e.kind === "pass" ? "show-pass" : e.kind === "pet" ? "show-pet" : e.kind === "team" ? "show-team" : "";
+    form.className = e.kind === "pass" ? "show-pass" : e.kind === "pet" ? "show-pet" : (e.kind === "team" || e.kind === "volunteer") ? "show-team" : "";
+    $("teamLabel").textContent = e.kind === "volunteer" ? "How would you like to help? (registrations, pet show, stalls…)" : e.slug === "flea-market" ? "Brand / stall name and what you sell" : "Team / squad / brand name";
     if (pass) form.pass_type.value = pass;
     current = e;
     updatePay();
     dlg.showModal();
   }
   let current = null;
-  const PASS = { Solo: 79, Duo: 149, "5-Stack": 299 };
+  const PASS = { Solo: 79, Duo: 149, "5-Stack": 299, Master: 399 };
   function amountFor(e) { return e.slug === "festival-pass" ? (PASS[form.pass_type.value] || 79) : (e.amount || 0); }
   function updatePay() {
     if (!current) return;
@@ -201,6 +212,10 @@
     }
   }
   form.pass_type.addEventListener("change", updatePay);
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
+    const e = events.find(x => x.slug === b.dataset.open);
+    if (e) openReg(e);
+  }));
   $("closeReg").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   document.querySelectorAll(".pass").forEach(p => p.addEventListener("click", () => {

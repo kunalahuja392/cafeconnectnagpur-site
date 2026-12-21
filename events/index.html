@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="events.css?v=3">
+<link rel="stylesheet" href="events.css?v=4">
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -21,6 +21,7 @@
   <a href="../" class="back">← Cafe Connect Nagpur</a>
   <nav>
     <a href="#lineup">Line-up</a>
+    <a href="#volunteer">Volunteer</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#enrollments">Enrollments</a>
     <a href="#lineup" class="pill">Register</a>
@@ -44,6 +45,10 @@
       <a href="#lineup" class="btn lime">Register for events</a>
       <a href="#passes" class="btn ghost">Get a festival pass</a>
     </div>
+    <div class="hero-cta2">
+      <button type="button" class="chip-btn" data-open="volunteer">🙋 Volunteer with us</button>
+      <button type="button" class="chip-btn" data-open="flea-market">🛍️ Book a flea market stall</button>
+    </div>
     <p class="live" id="liveLine" hidden><span class="dot"></span><b id="totalCount">0</b> people enrolled so far</p>
   </div>
   <figure class="hero-poster">
@@ -58,7 +63,7 @@
 
 <section class="section" id="lineup">
   <h2 class="marker">The line-up</h2>
-  <p class="sub">Pick a category to see its events and enroll.</p>
+  <p class="sub">Tap a poster to see it full size, or hit Book now to enroll.</p>
   <div class="segments" id="segments"></div>
 </section>
 
@@ -69,8 +74,26 @@
     <button class="pass" data-pass="Solo"><span>Solo</span><b>₹79</b><small>1 person</small></button>
     <button class="pass hot" data-pass="Duo"><span>Duo</span><b>₹149</b><small>2 people</small></button>
     <button class="pass" data-pass="5-Stack"><span>5-Stack</span><b>₹299</b><small>squad of 5</small></button>
+    <button class="pass master" data-pass="Master"><span>Master 👑</span><b>₹399</b><small>1 person only</small></button>
   </div>
   <p class="note">Pay by UPI QR, upload your payment screenshot and you're in once the team verifies it.</p>
+</section>
+
+<section class="section volunteer" id="volunteer">
+  <div class="vol-card">
+    <div>
+      <h2 class="marker">Volunteer &amp; vendors</h2>
+      <p class="sub">Want to be part of the crew, or sell at the flea market? Sign up here and the team will reach out on WhatsApp.</p>
+      <ul class="vol-list">
+        <li>🙋 <b>Volunteers</b> help with registrations, the coffee run, competitions, the pet show and the night rave.</li>
+        <li>🛍️ <b>Vendors</b> can book a flea market stall for local brands, food, art and more.</li>
+      </ul>
+    </div>
+    <div class="vol-actions">
+      <button type="button" class="btn lime" data-open="volunteer">Register as a volunteer</button>
+      <button type="button" class="btn ghost" data-open="flea-market">Book a stall</button>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="leaderboard">
@@ -126,9 +149,9 @@
     <label>Phone (WhatsApp)<input name="phone" required type="tel" maxlength="20" placeholder="+91" autocomplete="tel"></label>
     <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
     <label class="f-pass">Pass
-      <select name="pass_type"><option>Solo</option><option>Duo</option><option>5-Stack</option></select>
+      <select name="pass_type"><option>Solo</option><option>Duo</option><option>5-Stack</option><option>Master</option></select>
     </label>
-    <label class="f-team">Team / squad / brand name<input name="team_name" maxlength="60"></label>
+    <label class="f-team"><span id="teamLabel">Team / squad / brand name</span><input name="team_name" maxlength="60"></label>
     <label class="f-pet">Pet's name &amp; breed<input name="pet_name" maxlength="60" placeholder="e.g. Bruno, Golden Retriever"></label>
     <div class="pay" id="payBox">
       <div class="pay-head"><span>Step 1 · Pay</span><b id="payAmount">₹0</b></div>
@@ -152,6 +175,6 @@
 
 <script src="../config.js?v=2"></script>
 <script src="qrcode.js"></script>
-<script src="events.js?v=3"></script>
+<script src="events.js?v=4"></script>
 </body>
 </html>
