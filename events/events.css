@@ -241,3 +241,4 @@ img{max-width:100%;display:block}
 @media(max-width:560px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.cat h3{font-size:.92rem}.cat-body{padding:.55rem .6rem .7rem}.book-btn{font-size:.8rem;padding:.5rem .6rem}}
 .cat-body .book-btn{margin-top:auto}.cat-body h3+.cat-time{margin-bottom:.45rem}
 #enrollments[hidden]{display:none!important}
+.reg-blurb{color:#cfc5e0;font-size:.9rem;margin:.3rem 0 .6rem}.reg-blurb:empty{display:none}

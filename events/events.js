@@ -175,6 +175,7 @@
     $("regTitle").textContent = e.name;
     $("regSegment").textContent = e.segment;
     $("regMeta").textContent = e.time_label + " · " + e.price_label;
+    $("regBlurb").textContent = e.blurb || "";
     form.className = e.kind === "pass" ? "show-pass" : e.kind === "pet" ? "show-pet" : (e.kind === "team" || e.kind === "volunteer") ? "show-team" : "";
     $("teamLabel").textContent = e.kind === "volunteer" ? "How would you like to help? (registrations, pet show, stalls…)" : e.slug === "flea-market" ? "Brand / stall name and what you sell" : "Team / squad / brand name";
     if (pass) form.pass_type.value = pass;
