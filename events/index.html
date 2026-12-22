@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="events.css?v=5">
+<link rel="stylesheet" href="events.css?v=6">
 </head>
 <body>
 <div class="bg-glow" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -23,7 +23,7 @@
     <a href="#lineup">Line-up</a>
     <a href="#volunteer">Volunteer</a>
     <a href="#leaderboard">Leaderboard</a>
-    <a href="#enrollments">Enrollments</a>
+    <!-- <a href="#enrollments">Enrollments</a> hidden 22 Dec until offline registrations are added -->
     <a href="#lineup" class="pill">Register</a>
   </nav>
 </header>
@@ -107,7 +107,7 @@
   </div>
 </section>
 
-<section class="section" id="enrollments">
+<section class="section" id="enrollments" hidden>
   <h2 class="marker">Who's coming</h2>
   <p class="sub">Everyone confirmed so far. Paid entries appear once their payment is verified. Only first names and initials are shown.</p>
   <div class="enroll-stats" id="enrollStats"></div>
@@ -167,7 +167,7 @@
       <label>Payment screenshot<input type="file" name="screenshot" accept="image/png,image/jpeg,image/webp"></label>
       <label>UPI transaction ID (optional)<input name="upi_ref" maxlength="60" placeholder="12-digit UTR"></label>
     </div>
-    <p class="fine" id="regFine">Your phone and email stay private. Only your first name and initial appear on the enrollments list.</p>
+    <p class="fine" id="regFine">Your phone and email stay private.</p>
     <button type="submit" class="btn lime block" id="regSubmit">Confirm registration</button>
     <p class="msg" id="regMsg" role="status"></p>
   </form>
